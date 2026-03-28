@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | AeroRent</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="centered-layout">
+
+    <div class="auth-container">
+        <!-- Navigate back -->
+        <a href="index.html" class="back-link">&larr; Back to Home</a>
+        
+        <h2>Welcome Back</h2>
+        <p class="subtitle">Log in to manage your account or the system.</p>
+
+        <form onsubmit="handleLogin(event)" class="auth-form">
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" id="emailInput" placeholder="admin@aerorent.com or user@aerorent.com" required>
+            </div>
+            
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="passwordInput" placeholder="Enter any password" required>
+            </div>
+
+            <div class="form-group">
+                <label>Role</label>
+                <select id="roleSelect">
+                    <option value="user">Standard User</option>
+                    <option value="admin">Administrator</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn primary full-width">Sign In</button>
+        </form>
+        
+        <p class="help-text">Tip: Select 'Administrator' to access the Dashboard to manage cars and view orders.</p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

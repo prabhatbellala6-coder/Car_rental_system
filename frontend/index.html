@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AeroRent | Simple Car Rental</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo">Aero<span>Rent</span></div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="#fleet">Fleet</a></li>
+            <li><a href="#" onclick="openCheckout()" class="nav-btn primary" id="cartBtn">Cart (0)</a></li>
+            <li><a href="#" onclick="handleLogout()" class="nav-btn">Logout</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-simple">
+        <div class="hero-content-center">
+            <h1>Premium Rentals, <span>Simplified.</span></h1>
+            <p>No hassle, no complex bookings. Just pick a vehicle and drive.</p>
+            <a href="#fleet" class="btn primary">Explore Fleet</a>
+        </div>
+    </section>
+
+    <!-- Fleet Section (No images, simple data cards) -->
+    <section id="fleet" class="fleet-section">
+        <h2>Available Vehicles</h2>
+        <p class="subtitle">Quickly view our available cars and book them.</p>
+        
+        <div id="fleetContainer">
+            <!-- Vehicles will be populated here by JavaScript -->
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 AeroRent Business Application. All Rights Reserved.</p>
+    </footer>
+
+    <!-- Checkout Modal -->
+    <div id="checkoutModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeCheckout()">&times;</span>
+            <h2 style="margin-bottom: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 1rem;">Your Cart</h2>
+            
+            <div id="cartItemsList" class="cart-list">
+                <!-- Cart items here -->
+            </div>
+
+            <form id="checkoutForm" onsubmit="processCheckout(event)" class="dash-form">
+                <div class="form-group">
+                    <label>Your Full Name</label>
+                    <input type="text" id="checkoutName" placeholder="e.g. John Doe" required>
+                </div>
+                <div style="display: flex; gap: 1rem;">
+                    <div class="form-group" style="flex: 1;">
+                        <label>Pickup Date</label>
+                        <input type="date" id="checkoutDate" required>
+                    </div>
+                    <div class="form-group" style="width: 120px;">
+                        <label>Days</label>
+                        <input type="number" id="checkoutDays" min="1" value="1" required oninput="calculateTotal()">
+                    </div>
+                </div>
+
+                <div class="cart-total-section">
+                    <h3><span>Total Amount:</span> <span class="text-green" id="checkoutTotal">₹0</span></h3>
+                    <button type="submit" class="btn primary full-width" style="padding: 1rem; font-size: 1.1rem;" id="payBtn">Pay & Book Now</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js?v=4"></script>
+</body>
+</html>

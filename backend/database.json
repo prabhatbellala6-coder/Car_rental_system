@@ -1,0 +1,66 @@
+{
+  "vehicles": [
+    {
+      "_id": "v3",
+      "name": "Aura Executive",
+      "type": "Sedan",
+      "pricePerDay": 199
+    },
+    {
+      "_id": "1774274855746",
+      "name": "Maruthi Suzuki Alto",
+      "type": "Car",
+      "pricePerDay": 9
+    },
+    {
+      "_id": "1774276426131",
+      "name": "Pulsar NS 200",
+      "type": "Bike",
+      "pricePerDay": 4
+    },
+    {
+      "_id": "1774276665758",
+      "name": "Honda Activa",
+      "type": "Bike",
+      "pricePerDay": 3
+    },
+    {
+      "_id": "1774276779008",
+      "name": "Bajaj Pulsar",
+      "type": "Bike",
+      "pricePerDay": 3
+    },
+    {
+      "_id": "1774276978237",
+      "name": "KTM duke",
+      "type": "Bike",
+      "pricePerDay": 8
+    }
+  ],
+  "orders": [
+    {
+      "_id": "1774274882202",
+      "vehicleId": "1774274855746",
+      "vehicleName": "Maruthi Suzuki Alto",
+      "price": 9,
+      "pickupDate": "2026-03-19",
+      "orderedAt": "2026-03-23T14:08:02.202Z"
+    },
+    {
+      "_id": "1774276255685",
+      "vehicleId": "v3",
+      "vehicleName": "Aura Executive",
+      "price": 199,
+      "pickupDate": "2026-03-28",
+      "orderedAt": "2026-03-23T14:30:55.685Z"
+    },
+    {
+      "_id": "1774276809526",
+      "vehicleId": "1774276779008",
+      "vehicleName": "Bajaj Pulsar",
+      "price": 3,
+      "pickupDate": "2026-03-12",
+      "orderedAt": "2026-03-23T14:40:09.526Z"
+    }
+  ]
+}

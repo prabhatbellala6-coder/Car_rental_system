@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | AeroRent</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="admin-body">
+
+    <!-- Admin Navigation -->
+    <nav class="navbar admin-navbar">
+        <div class="logo">Aero<span>Admin</span></div>
+        <ul class="nav-links">
+            <li><a href="admin.html">Dashboard</a></li>
+            <li><a href="#" onclick="handleLogout()" class="nav-btn logout-btn">Logout</a></li>
+        </ul>
+    </nav>
+
+    <!-- Dashboard Content -->
+    <main class="dashboard-container">
+        
+        <header class="dash-header">
+            <h2>System Overview</h2>
+            <p>Monitor your fleet and business performance in one simple view.</p>
+        </header>
+
+        <!-- Stats Section -->
+        <section class="stats-grid">
+            <div class="stat-card">
+                <h3>Total Orders</h3>
+                <div class="stat-value text-blue" id="totalOrders">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Total Revenue</h3>
+                <div class="stat-value text-green" id="totalRevenue">₹0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Active Vehicles</h3>
+                <div class="stat-value" id="activeVehicles">0</div>
+            </div>
+        </section>
+
+        <!-- Management Section -->
+        <div class="management-grid">
+            
+            <!-- Bookings by User -->
+            <section class="admin-panel" style="grid-column: 1 / -1; margin-bottom: 2rem;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 1rem;">
+                    <h3 style="margin: 0;">📊 User Bookings</h3>
+                    <div class="date-filter" style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+                        <label for="filterStartDate" style="font-size: 0.9rem; font-weight: 600;">From:</label>
+                        <input type="date" id="filterStartDate" style="padding: 0.5rem; border: 1px solid var(--border); border-radius: 4px;">
+                        <label for="filterEndDate" style="font-size: 0.9rem; font-weight: 600;">To:</label>
+                        <input type="date" id="filterEndDate" style="padding: 0.5rem; border: 1px solid var(--border); border-radius: 4px;">
+                        <button class="btn primary small" onclick="applyDateFilter()" style="padding: 0.5rem 1rem;">Filter</button>
+                        <button class="btn outline small" onclick="clearDateFilter()" style="padding: 0.5rem 1rem;">Today</button>
+                    </div>
+                </div>
+                <div id="userOrdersList" style="overflow-x: auto;">
+                    <!-- Orders will be populated here -->
+                </div>
+            </section>
+
+
+
+            <!-- Add Vehicle Form -->
+            <section class="admin-panel">
+                <h3>➕ Add New Vehicle</h3>
+                <form onsubmit="addVehicle(event)" class="dash-form">
+                    <div class="form-group">
+                        <label>Vehicle Name</label>
+                        <input type="text" id="newCarName" placeholder="e.g. Yamaha R1 Bike" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Type / Category</label>
+                        <select id="newCarType">
+                            <option value="Car">Car</option>
+                            <option value="Bike">Bike</option>
+                            <option value="SUV">SUV</option>
+                            <option value="Truck">Truck</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Price per Day (₹)</label>
+                        <input type="number" id="newCarPrice" placeholder="1500" required>
+                    </div>
+                    <button type="submit" class="btn primary">Add to Fleet</button>
+                </form>
+            </section>
+
+            <!-- Listed Vehicles -->
+            <section class="admin-panel">
+                <h3>📋 Manage Fleet</h3>
+                <div id="vehicleList">
+                    <!-- Vehicles populated dynamically -->
+                </div>
+            </section>
+
+        </div>
+
+    </main>
+
+    <script src="script.js?v=5"></script>
+</body>
+</html>
